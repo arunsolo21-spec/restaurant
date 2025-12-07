@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE LOCAL TABLE | Fresh & Cozy</title>
+    
+    <!-- Fonts: Merriweather (Friendly Serif) & Open Sans (Readable) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. COZY VARIABLES --- */
+        :root {
+            --bg-body: #fffbf7; /* Warm Cream */
+            --bg-card: #ffffff;
+            --accent-green: #4a7c59; /* Sage Green */
+            --accent-orange: #d97d54; /* Terracotta */
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --font-heading: 'Merriweather', serif;
+            --font-body: 'Open Sans', sans-serif;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 { 
+            font-family: var(--font-heading); 
+            color: var(--text-dark);
+        }
+
+        /* --- UTILS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding { padding: 5rem 0; }
+
+        .text-center { text-align: center; }
+
+        .btn-primary {
+            background-color: var(--accent-orange);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(217, 125, 84, 0.3);
+        }
+        .btn-primary:hover { background-color: #c06035; transform: translateY(-2px); }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-green);
+        }
+        
+        .section-subtitle {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            color: var(--accent-orange);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: white;
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent-orange); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1974&auto=format&fit=crop') center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 { color: white; font-size: 4rem; margin-bottom: 1rem; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.2rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* --- FEATURES --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-5px); }
+        .feature-icon {
+            width: 60px; height: 60px;
+            background: #eef5f0;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--accent-green);
+            font-size: 1.5rem;
+        }
+
+        /* --- MENU SECTION --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .menu-category h3 {
+            border-bottom: 2px solid var(--accent-orange);
+            padding-bottom: 10px;
+            margin-bottom: 2rem;
+            display: inline-block;
+            color: var(--text-dark);
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            border-bottom: 1px dotted #ccc;
+            padding-bottom: 1rem;
+        }
+        
+        .menu-item:last-child { border-bottom: none; }
+
+        .item-info h4 { font-size: 1.1rem; margin-bottom: 5px; font-weight: 700; }
+        .item-desc { font-size: 0.9rem; color: var(--text-light); }
+        .item-price { font-weight: 700; color: var(--accent-green); font-size: 1.1rem; margin-left: 15px;}
+
+        /* --- SPECIALS (Image Cards) --- */
+        .specials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .special-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .special-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .special-content { padding: 1.5rem; }
+        .tag { background: var(--accent-orange); color: white; padding: 4px 10px; border-radius: 4px; font-size: 0.7rem; text-transform: uppercase; font-weight: 700; }
+
+        /* --- REVIEWS --- */
+        .reviews { background: #eef5f0; }
+        
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            position: relative;
+        }
+        .quote-icon { font-size: 2rem; color: #ddd; position: absolute; top: 20px; left: 20px; }
+        .review-text { margin: 1.5rem 0; font-style: italic; color: #555; }
+        .reviewer { display: flex; align-items: center; gap: 10px; }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; background: #ccc; }
+
+        /* --- GALLERY --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        .gallery-item { height: 250px; overflow: hidden; position: relative; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 4rem 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+        .footer h3 { color: white; margin-bottom: 1.5rem; }
+        .footer p { color: #aaa; margin-bottom: 0.8rem; }
+        .socials i { margin-right: 15px; font-size: 1.2rem; cursor: pointer; transition: 0.3s; }
+        .socials i:hover { color: var(--accent-orange); }
+
+        /* --- MOBILE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i> THE LOCAL TABLE
+            </div>
+            <div class="nav-links">
+                <a href="#about">Our Story</a>
+                <a href="#menu">Menu</a>
+                <a href="#specials">Daily Specials</a>
+                <a href="#contact">Visit Us</a>
+            </div>
+            <a href="#book" class="btn-primary">Book a Table</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="container">
+            <h1>Good Food.<br>Good Friends.</h1>
+            <p>A cozy neighborhood spot serving home-cooked meals with locally sourced ingredients. Come in, sit down, and feel at home.</p>
+            <a href="#menu" class="btn-primary">See What's Cooking</a>
+        </div>
+    </header>
+
+    <!-- FEATURES -->
+    <section class="container section-padding" id="about">
+        <div class="text-center" style="margin-bottom: 3rem;">
+            <span class="section-subtitle">Why We Are Different</span>
+            <h2 class="section-title">Simple. Fresh. Honest.</h2>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-carrot"></i></div>
+                <h3>Farm to Fork</h3>
+                <p style="color: #666; margin-top: 1rem;">We buy our veggies from the farmer's market down the street every morning.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-mug-hot"></i></div>
+                <h3>Cozy Vibes</h3>
+                <p style="color: #666; margin-top: 1rem;">Warm lighting, comfortable seats, and a playlist that lets you actually talk.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                <h3>Made with Love</h3>
+                <p style="color: #666; margin-top: 1rem;">No fancy tricks. Just Grandma’s recipes cooked to perfection.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIALS -->
+    <section class="section-padding" style="background: #fffbf0;" id="specials">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Limited Time</span>
+                <h2 class="section-title">Chef's Daily Specials</h2>
+            </div>
+
+            <div class="specials-grid">
+                <div class="special-card">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2070&auto=format&fit=crop" class="special-img" alt="Pizza">
+                    <div class="special-content">
+                        <span class="tag">Lunch Only</span>
+                        <h3 style="margin: 10px 0;">Rustic Margherita</h3>
+                        <p style="color: #666; font-size: 0.9rem;">Sourdough crust, san marzano tomatoes, fresh garden basil.</p>
+                    </div>
+                </div>
+                <div class="special-card">
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1965&auto=format&fit=crop" class="special-img" alt="Burger">
+                    <div class="special-content">
+                        <span class="tag">Customer Fave</span>
+                        <h3 style="margin: 10px 0;">The "Local" Burger</h3>
+                        <p style="color: #666; font-size: 0.9rem;">Grass-fed beef, caramelized onions, house sauce on brioche.</p>
+                    </div>
+                </div>
+                <div class="special-card">
+                    <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=2070&auto=format&fit=crop" class="special-img" alt="Pasta">
+                    <div class="special-content">
+                        <span class="tag">Dinner</span>
+                        <h3 style="margin: 10px 0;">Creamy Pesto Penne</h3>
+                        <p style="color: #666; font-size: 0.9rem;">Homemade pesto, pine nuts, sun-dried tomatoes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="container section-padding" id="menu">
+        <div class="text-center">
+            <span class="section-subtitle">Hungry?</span>
+            <h2 class="section-title">Our Menu</h2>
+            <p style="color: #666;">Simple dishes done right.</p>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Left Side -->
+            <div class="menu-category">
+                <h3>Breakfast & Brunch</h3>
+                
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Avocado Toast</h4>
+                        <p class="item-desc">Poached egg, chili flakes, radish.</p>
+                    </div>
+                    <div class="item-price">$12</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Classic Pancakes</h4>
+                        <p class="item-desc">Maple syrup, fresh berries, whipped butter.</p>
+                    </div>
+                    <div class="item-price">$10</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Big Breakfast</h4>
+                        <p class="item-desc">Eggs, bacon, sausage, beans, toast.</p>
+                    </div>
+                    <div class="item-price">$16</div>
+                </div>
+                
+                <h3 style="margin-top: 2rem;">Drinks</h3>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>House Lemonade</h4>
+                        <p class="item-desc">Freshly squeezed daily.</p>
+                    </div>
+                    <div class="item-price">$4</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Craft Coffee</h4>
+                        <p class="item-desc">Local roast, bottomless cup.</p>
+                    </div>
+                    <div class="item-price">$3.50</div>
+                </div>
+            </div>
+
+            <!-- Right Side -->
+            <div class="menu-category">
+                <h3>Mains</h3>
+                
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Grilled Chicken Salad</h4>
+                        <p class="item-desc">Mixed greens, goat cheese, walnuts, vinaigrette.</p>
+                    </div>
+                    <div class="item-price">$14</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Fish & Chips</h4>
+                        <p class="item-desc">Beer battered cod, thick cut fries, tartar.</p>
+                    </div>
+                    <div class="item-price">$18</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Steak Frites</h4>
+                        <p class="item-desc">Flat iron steak, herb butter, fries.</p>
+                    </div>
+                    <div class="item-price">$24</div>
+                </div>
+
+                <h3 style="margin-top: 2rem;">Desserts</h3>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Warm Apple Pie</h4>
+                        <p class="item-desc">With vanilla bean ice cream.</p>
+                    </div>
+                    <div class="item-price">$8</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <h4>Chocolate Brownie</h4>
+                        <p class="item-desc">Fudgy, rich, and delicious.</p>
+                    </div>
+                    <div class="item-price">$6</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="reviews section-padding">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 3rem;">
+                <span class="section-subtitle">Community Love</span>
+                <h2 class="section-title">What Locals Say</h2>
+            </div>
+            
+            <div class="features-grid"> <!-- Reusing grid layout -->
+                <div class="review-card">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p class="review-text">"The best burger in town, hands down. The staff knows my name and my order. Love this place!"</p>
+                    <div class="reviewer">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="avatar" alt="User">
+                        <div>
+                            <strong>Sarah M.</strong><br>
+                            <small>Neighbor</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p class="review-text">"Such a cozy spot for a coffee date. The apple pie reminds me of my mom's cooking."</p>
+                    <div class="reviewer">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="avatar" alt="User">
+                        <div>
+                            <strong>James D.</strong><br>
+                            <small>Regular</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop" alt="Coffee"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1981&auto=format&fit=crop" alt="Pizza"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070&auto=format&fit=crop" alt="Dish"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1529312266912-b33cf6227e2f?q=80&w=1974&auto=format&fit=crop" alt="Interior"></div>
+        </div>
+    </section>
+
+    <!-- BOOKING & CONTACT -->
+    <section class="section-padding container text-center" id="book">
+        <div style="background: white; padding: 3rem; border-radius: 20px; box-shadow: var(--shadow); max-width: 600px; margin: 0 auto;">
+            <h2 class="section-title">Join Us For Dinner</h2>
+            <p style="margin-bottom: 2rem; color: #666;">We get busy on weekends, so booking ahead is a good idea!</p>
+            
+            <form style="display: flex; flex-direction: column; gap: 15px;">
+                <input type="text" placeholder="Your Name" style="padding: 15px; border: 1px solid #ddd; border-radius: 8px;">
+                <div style="display: flex; gap: 10px;">
+                    <input type="date" style="flex: 1; padding: 15px; border: 1px solid #ddd; border-radius: 8px;">
+                    <select style="flex: 1; padding: 15px; border: 1px solid #ddd; border-radius: 8px;">
+                        <option>2 People</option>
+                        <option>4 People</option>
+                        <option>Large Group</option>
+                    </select>
+                </div>
+                <button class="btn-primary" style="width: 100%;">Save My Seat</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container footer-grid">
+            <div class="footer">
+                <h3>THE LOCAL TABLE</h3>
+                <p>123 Main Street,<br>Your Town, YT 56789</p>
+                <p>(555) 123-4567</p>
+                <div class="socials" style="margin-top: 1rem;">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-twitter"></i>
+                </div>
+            </div>
+            <div class="footer">
+                <h3>Opening Hours</h3>
+                <p>Mon - Fri: 7am - 9pm</p>
+                <p>Sat: 8am - 10pm</p>
+                <p>Sun: 8am - 3pm (Brunch only)</p>
+            </div>
+            <div class="footer">
+                <h3>Newsletter</h3>
+                <p>Get updates on our daily specials.</p>
+                <div style="display: flex; margin-top: 10px;">
+                    <input type="email" placeholder="Email..." style="padding: 10px; border: none; border-radius: 4px 0 0 4px; width: 100%;">
+                    <button style="padding: 10px; border: none; background: var(--accent-orange); color: white; border-radius: 0 4px 4px 0;">Go</button>
+                </div>
+            </div>
+        </div>
+        <div class="text-center" style="margin-top: 3rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+            <p>&copy; 2025 The Local Table. Made with love.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
